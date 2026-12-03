@@ -18,10 +18,14 @@ class MakeupWorld:
         print("Invalid input!Product should only contains alphabets")
     while True:
       price=input("Enter product price: ").strip()
-      if price.isdigit():
+      try:
+        price_value = float(price)
+        if not (0 <= price_value < float("inf")):
+          raise ValueError
+        price = f"{price_value:.2f}"
         break
-      else:
-        print("Invalid input!Price should only contains numbers")
+      except ValueError:
+        print("Invalid input! Enter a valid price non-negative price")
     while True:
       company=input("Enter product company: ").strip()
       if company.replace(" ","").isalpha():
@@ -135,10 +139,14 @@ class MakeupWorld:
                 print("Invalid input!Product should only contains alphabets")
             while True:
               price=input("Enter product price: ").strip()
-              if price.isdigit():
+              try:
+                price_value = float(price)
+                if not (0 <= price_value < float("inf")):
+                  raise ValueError
+                price = f"{price_value:.2f}"
                 break
-              else:
-                print("Invalid input!Price should only contains numbers")
+              except ValueError:
+                print("Invalid input! Enter a valid price non-negative price")
             while True:
               company=input("Enter product company: ").strip()
               if company.replace(" ","").isalpha():
