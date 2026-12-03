@@ -214,6 +214,59 @@ class MakeupWorld:
         block.append(line)
     if not found:
       print("No products found")
+    
+  def sort_products_by_price(self):
+    try:
+      with open(self.filename, "r", encoding="UTF-8") as f:
+        lines = f.readlines()
+    except FileNotFoundError:
+      print("No products found")
+      return
+
+    products = []
+    block = []
+
+    for line in lines + ["---------------------------\n"]:
+      if line.strip() == "---------------------------":
+        if block:
+          product = {}
+          for item in block:
+            if ":" in item:
+              key, value = item.split(":", 1)
+              product[key.strip()] = value.strip()
+
+          try:
+            product["Price"] = float(product["Price"])
+            products.append(product)
+          except (KeyError, ValueError):
+            print("Skipping product with invalid price")
+        block = []
+      else:
+        block.append(line.strip())
+
+    if not products:
+      print("No products found")
+      return
+
+    order = input("Sort by price (low/high): ").strip().lower()
+    if order not in ("low", "high"):
+      print("Invalid choice! Enter low or high")
+      return
+
+    products.sort(
+      key=lambda product: product["Price"],
+      reverse=(order == "high")
+    )
+
+    print("\nProducts sorted by price:")
+    for index, product in enumerate(products, 1):
+      print(f"\nProduct {index}:")
+      print(f"Product:{product.get('Product', '')}")
+      print(f"Price:{product['Price']:.2f}")
+      print(f"Company:{product.get('Company', '')}")
+      print(f"Use:{product.get('Use', '')}")
+
+
 if __name__ == "__main__":
   obj=MakeupWorld()
   while True:
@@ -223,8 +276,9 @@ if __name__ == "__main__":
     print("4.Edit product")
     print("5.List all product names")
     print("6.List all products")
-    print("7.Exit")
-    choice=input("Enter your choice(1-7): ")
+    print("7.Sort products by price")
+    print("8.Exit")
+    choice=input("Enter your choice(1-8): ")
     if choice == '1':
       obj.add_product()
     elif choice == '2':
@@ -250,7 +304,7 @@ if __name__ == "__main__":
     elif choice == "6":
       obj.print_all_products()
     elif choice == "7":
+      obj.sort_products_by_price()
+    elif choice == "8":
       print("Exiting Makeup world. Goodbye!")
       break
-    else:
-      print("Invalid input!Try again")
